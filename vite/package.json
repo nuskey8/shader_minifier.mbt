@@ -1,0 +1,42 @@
+{
+  "name": "@nuskey8/vite-shader-minifier",
+  "version": "0.1.0",
+  "description": "Import minified GLSL and HLSL shaders as strings in Vite.",
+  "keywords": [
+    "glsl",
+    "hlsl",
+    "minifier",
+    "shader",
+    "vite-plugin"
+  ],
+  "license": "Apache-2.0",
+  "files": [
+    "dist",
+    "client.d.ts",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.txt"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    },
+    "./client": {
+      "types": "./client.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "vp pack",
+    "prepack": "vp run -t build"
+  },
+  "dependencies": {
+    "@nuskey8/shader-minifier": "workspace:^"
+  },
+  "devDependencies": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0"
+  },
+  "peerDependencies": {
+    "vite": "^6.0.0 || ^7.0.0 || ^8.0.0"
+  }
+}

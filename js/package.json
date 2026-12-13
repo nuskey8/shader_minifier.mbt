@@ -1,0 +1,22 @@
+{
+  "name": "@nuskey8/shader-minifier",
+  "version": "0.1.0",
+  "description": "Minify GLSL and HLSL with Shader Minifier ported to MoonBit and WebAssembly.",
+  "license": "Apache-2.0",
+  "files": [
+    "dist",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.txt"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "moon -C .. build --target wasm --release && vp pack",
+    "prepack": "vp run build"
+  }
+}

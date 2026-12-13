@@ -1,0 +1,16 @@
+{
+  "name": "shader-minifier-workspace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vp run -F ./js -F ./vite build",
+    "test": "vp run build && vp test run && moon test --target all",
+    "compare": "vp run -F ./js build && vp exec node js/compare.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.3",
+    "vite-plus": "1.9.0"
+  },
+  "packageManager": "pnpm@10.28.2"
+}

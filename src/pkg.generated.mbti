@@ -1,0 +1,62 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "nuskey8/shader_minifier"
+
+import {
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn minify(String, options? : Options) -> String raise ParseError
+
+pub fn minify_many(Array[String], options? : Options) -> BatchOutput raise ParseError
+
+pub fn minify_with_map(String, options? : Options) -> Output raise ParseError
+
+// Errors
+pub suberror ParseError {
+  ParseError(String)
+}
+
+// Types and methods
+#derive(@json.ToJson)
+pub struct BatchOutput {
+  code : Array[String]
+  externals : Map[String, String]
+}
+
+#derive(Eq, @json.FromJson)
+pub(all) enum FieldNames {
+  XYZW
+  RGBA
+  STPQ
+}
+
+#derive(@json.FromJson)
+pub(all) struct Options {
+  hlsl : Bool
+  field_names : FieldNames
+  preserve_externals : Bool
+  preserve_all_globals : Bool
+  no_renaming : Bool
+  no_renaming_list : Array[String]
+  aggressive_inlining : Bool
+  move_declarations : Bool
+  no_inlining : Bool
+  no_remove_unused : Bool
+  no_overloading : Bool
+  no_sequence : Bool
+  preprocess : Bool
+  defines : Array[String]
+  preprocess_no_expand : Array[String]
+}
+pub impl Default for Options
+
+#derive(@json.ToJson)
+pub struct Output {
+  code : String
+  externals : Map[String, String]
+}
+
+// Type aliases
+
+// Traits

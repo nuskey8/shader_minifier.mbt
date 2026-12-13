@@ -1,0 +1,9 @@
+import {
+  "nuskey8/shader_minifier" @lib,
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/json",
+}
+
+supported_targets = "+wasm"
+
+pkgtype(kind: "foreign_library")

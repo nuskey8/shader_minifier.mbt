@@ -1,0 +1,13 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "nuskey8/shader_minifier/wasm"
+
+// Values
+pub fn minify(Int32) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

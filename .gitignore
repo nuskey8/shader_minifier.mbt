@@ -1,0 +1,14 @@
+.DS_Store
+_build/
+target/
+target
+.mooncakes/
+.moonagent/
+dist/
+node_modules/
+.pnpm-store/
+/js/LICENSE
+/js/THIRD_PARTY_NOTICES.txt
+/vite/LICENSE
+/vite/THIRD_PARTY_NOTICES.txt
+*.tgz
