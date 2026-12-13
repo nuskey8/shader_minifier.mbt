@@ -1,7 +1,7 @@
 {
   "name": "@nuskey8/vite-shader-minifier",
   "version": "0.1.0",
-  "description": "Import minified GLSL and HLSL shaders as strings in Vite.",
+  "description": "shader_minifier.mbt Vite plugin.",
   "keywords": [
     "glsl",
     "hlsl",
