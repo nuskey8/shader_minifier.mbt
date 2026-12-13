@@ -1,4 +1,4 @@
-# Shader Minifier for MoonBit
+# shader_minifier.mbt
 
 A MoonBit port of [Shader Minifier 1.6.1](https://github.com/laurentlb/shader-minifier/tree/7b61419a167a6382ae996c9e2c9b1bdac45186d3). 
 
