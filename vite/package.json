@@ -9,7 +9,14 @@
     "shader",
     "vite-plugin"
   ],
+  "homepage": "https://github.com/nuskey8/shader_minifier.mbt/tree/main/vite#readme",
+  "bugs": "https://github.com/nuskey8/shader_minifier.mbt/issues",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nuskey8/shader_minifier.mbt.git",
+    "directory": "vite"
+  },
   "files": [
     "dist",
     "client.d.ts",

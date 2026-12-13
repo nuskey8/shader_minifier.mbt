@@ -6,6 +6,8 @@ source = "src"
 
 readme = "README.mbt.md"
 
+repository = "https://github.com/nuskey8/shader_minifier.mbt"
+
 license = "Apache-2.0"
 
 keywords = [ "glsl", "hlsl", "shader", "minifier" ]
