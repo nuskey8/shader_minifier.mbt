@@ -296,7 +296,7 @@ fn lex(src : String, flat~ : Bool = false) -> Array[Token] raise ParseError {
 
 ///|
 /// Compare fixed point with a decimal mantissa shifted entirely into the exponent.
-fn decimal(s : String) -> String {
+fn decimal(s : String, output~ : Bool = false) -> String {
   if s.length() > 1 && s[0] == '0' {
     let hex = s[1] is ('x' | 'X')
     let start = if hex { 2 } else { 0 }
@@ -354,8 +354,8 @@ fn decimal(s : String) -> String {
   let m = d[left:right].to_owned()
   let p = point + exp - left
   let sci = m + "e" + (p - m.length()).to_string()
-  // The upstream fixed-point format rounds to 16 decimal places before comparing lengths.
-  if p < -16 || (p == -16 && m[0] < '5') {
+  // Upstream rounds the fixed-point candidate in the printer, after folding.
+  if output && (p < -16 || (p == -16 && m[0] < '5')) {
     return "0." + suffix
   }
   if p > 64 {
@@ -372,7 +372,11 @@ fn decimal(s : String) -> String {
 }
 
 ///|
-fn print_code(ts : Array[Token], flat~ : Bool = false) -> String {
+fn print_code(
+  ts : Array[Token],
+  flat~ : Bool = false,
+  output~ : Bool = false,
+) -> String {
   let out = StringBuilder()
   let mut prev = ""
   fn emit(s : String, separate : Bool) {
@@ -417,7 +421,14 @@ fn print_code(ts : Array[Token], flat~ : Bool = false) -> String {
         out.write_string(t.s[3:].to_owned())
         prev = ""
       } else {
-        emit(t.s, t.separate)
+        emit(
+          if output && number(t.s) {
+            decimal(t.s, output=true)
+          } else {
+            t.s
+          },
+          t.separate,
+        )
       }
       if !flat && close(t.s) != "" {
         walk(t.items, true)
@@ -510,5 +521,5 @@ pub fn minify_many(
   } else {
     rename(program, files, options, scopes)
   }
-  { code: files.map(file => print_code(file)), externals, }
+  { code: files.map(file => print_code(file, output=true)), externals, }
 }

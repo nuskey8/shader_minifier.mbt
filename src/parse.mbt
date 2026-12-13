@@ -484,6 +484,16 @@ fn parse_program(ts : Array[Token]) -> Array[Top] raise ParseError {
       continue
     }
     if p.peek() == "{" {
+      // The upstream GLSL interface block production expects a semicolon after the body.
+      if ident(p.peek(n=1)) &&
+        ts[start].s != "cbuffer" &&
+        !ts[start:p.i].any(t => t.s is ("struct" | "=")) {
+        let header = parser(ts[start:p.i].to_owned())
+        let is_interface = header.ty().external() catch { _ => false }
+        if is_interface {
+          raise ParseError("Interface block instance names are not supported")
+        }
+      }
       p.i += 1
       if ts[start].s == "cbuffer" {
         ignore(p.accept(";"))

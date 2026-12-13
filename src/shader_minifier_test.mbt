@@ -411,6 +411,37 @@ test "interface block members share external naming rules" {
 }
 
 ///|
+test "GLSL interface block instances are rejected like upstream" {
+  let source = "layout(std140)uniform Params{vec4 color;}params[2];out vec4 result;void main(){result=params[0].color;}"
+  let defaults : @shader_minifier.Options = Default::default()
+  for
+    options in [
+      defaults,
+      { ..defaults, no_renaming: true, },
+      { ..defaults, preserve_externals: true, },
+    ] {
+    try @shader_minifier.minify(source, options~) catch {
+      @shader_minifier.ParseError(message) =>
+        assert_eq(message, "Interface block instance names are not supported")
+    } noraise {
+      _ => fail("expected ParseError")
+    }
+  }
+}
+
+///|
+test "small nonzero operands survive until constant folding" {
+  let defaults : @shader_minifier.Options = Default::default()
+  assert_eq(
+    @shader_minifier.minify(
+      "out vec4 color;void main(){color=vec4(1e-19*1e19,-1e-19*1e19,(1e-19+1e-19)*1e19,1e-19);}",
+      options={ ..defaults, no_renaming: true, },
+    ),
+    "out vec4 color;void main(){color=vec4(1,-1,2,0.);}",
+  )
+}
+
+///|
 test "directive comments and continuations leave quoted delimiters intact" {
   assert_eq(
     @shader_minifier.minify(

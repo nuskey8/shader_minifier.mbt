@@ -3,6 +3,19 @@ import * as api from "@nuskey8/shader-minifier";
 
 const { minify } = api;
 
+test("matches upstream for small operands and unsupported interface block instances", () => {
+  assert.equal(
+    minify("out vec4 color;void main(){color=vec4(1e-19*1e19);}", { noRenaming: true }),
+    "out vec4 color;void main(){color=vec4(1);}",
+  );
+  assert.throws(
+    () =>
+      minify("uniform Params{vec4 color;}params;out vec4 result;void main(){result=params.color;}"),
+    SyntaxError,
+    "Interface block instance names are not supported",
+  );
+});
+
 test("public API", () => assert.deepEqual(Object.keys(api), ["minify"]));
 test("Wasm exports match the original externals fixture", () => {
   const src = "uniform int i,n,e; int f(){return i;} int g(){return n;} int h(){return e;}";

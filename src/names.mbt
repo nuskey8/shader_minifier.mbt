@@ -602,7 +602,9 @@ fn rename(
     }
   }
   replace(ts, true)
-  let model = Model::new(files.map(file => print_code(file)).join("\u0000"))
+  let model = Model::new(
+    files.map(file => print_code(file, output=true)).join("\u0000"),
+  )
   let chosen : Map[String, String] = Map([])
   let overloads : Map[String, Array[String]] = Map([])
   let assigned_fields : Map[String, Bool] = Map([])
