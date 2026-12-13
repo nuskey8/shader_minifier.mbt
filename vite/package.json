@@ -41,7 +41,7 @@
     "prepack": "vp run -F ../js build && vp run build"
   },
   "dependencies": {
-    "@nuskey8/shader-minifier": "^0.1.0"
+    "@nuskey8/shader-minifier": "^0.1.1"
   },
   "devDependencies": {
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0"

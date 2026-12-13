@@ -1,6 +1,6 @@
 {
   "name": "@nuskey8/shader-minifier",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Minify GLSL and HLSL with Shader Minifier ported to MoonBit and WebAssembly.",
   "homepage": "https://github.com/nuskey8/shader_minifier.mbt#readme",
   "bugs": "https://github.com/nuskey8/shader_minifier.mbt/issues",

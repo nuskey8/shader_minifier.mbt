@@ -1,6 +1,6 @@
 name = "nuskey8/shader_minifier"
 
-version = "0.1.0"
+version = "0.1.1"
 
 source = "src"
 
