@@ -23,7 +23,7 @@ importers:
   vite:
     dependencies:
       '@nuskey8/shader-minifier':
-        specifier: workspace:^
+        specifier: ^0.1.0
         version: link:../js
     devDependencies:
       vite:

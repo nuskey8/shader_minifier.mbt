@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "vp run -F ./js -F ./vite build",
+    "build": "vp run -F ./js build && vp run -F ./vite build",
     "test": "vp run build && vp test run && moon test --target all",
     "compare": "vp run -F ./js build && vp exec node js/compare.ts"
   },

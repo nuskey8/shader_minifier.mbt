@@ -1,6 +1,6 @@
 {
   "name": "@nuskey8/vite-shader-minifier",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "shader_minifier.mbt Vite plugin.",
   "keywords": [
     "glsl",
@@ -38,10 +38,10 @@
   },
   "scripts": {
     "build": "vp pack",
-    "prepack": "vp run -t build"
+    "prepack": "vp run -F ../js build && vp run build"
   },
   "dependencies": {
-    "@nuskey8/shader-minifier": "workspace:^"
+    "@nuskey8/shader-minifier": "^0.1.0"
   },
   "devDependencies": {
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0"

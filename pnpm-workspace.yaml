@@ -1,3 +1,5 @@
 packages:
   - js
   - vite
+
+linkWorkspacePackages: true
